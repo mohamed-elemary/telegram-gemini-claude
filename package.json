@@ -1,0 +1,12 @@
+{
+  "name": "telegram-gemini-claude",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One Telegram chat for Gemini (free AI Studio key) and Claude (Claude Code CLI on your subscription)",
+  "main": "bot.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bot.js",
+    "selftest": "node bot.js --selftest"
+  }
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: tg-gemini-claude
+    runtime: node
+    plan: free
+    buildCommand: npm install -g @anthropic-ai/claude-code@latest
+    startCommand: node bot.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEFAULT_MODE
+        value: both
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLAUDE_OAUTH_TOKEN
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
