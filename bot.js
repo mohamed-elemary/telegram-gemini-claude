@@ -44,8 +44,11 @@ const CFG = {
   claudeModel: (process.env.CLAUDE_MODEL || 'sonnet').trim(),
   claudeBin: (process.env.CLAUDE_BIN || 'claude').trim(),
   claudeToken: (process.env.CLAUDE_OAUTH_TOKEN || process.env.CLAUDE_CODE_OAUTH_TOKEN || '').trim(),
-  publicUrl: (process.env.PUBLIC_URL || '').trim().replace(/\/+$/, ''),
-  port: Number(process.env.PORT || 8080),
+  // PUBLIC_URL wins; on Render the platform supplies RENDER_EXTERNAL_URL.
+  publicUrl: (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '')
+    .trim()
+    .replace(/\/+$/, ''),
+  port: Number(process.env.PORT || 10000), // Render forwards to PORT, default 10000
   allowed: (process.env.ALLOWED_USER_IDS || '')
     .split(',')
     .map((s) => s.trim())
