@@ -37,6 +37,18 @@ const DEFAULT_SYSTEM_PROMPT = [
   'If the question is unclear, ask one short question.',
 ].join(' ');
 
+// ALLOWED_USER_IDS from the environment, or from an allow.txt beside bot.js
+// (one id or @username per line) when the environment has none.
+function readAllowFile() {
+  try {
+    const file = path.join(__dirname, 'allow.txt');
+    if (!fs.existsSync(file)) return '';
+    return fs.readFileSync(file, 'utf8').replace(/[\s,]+/g, ',');
+  } catch {
+    return '';
+  }
+}
+
 const CFG = {
   telegramToken: (process.env.TELEGRAM_BOT_TOKEN || '').trim(),
   geminiKey: (process.env.GEMINI_API_KEY || '').trim(),
@@ -49,7 +61,7 @@ const CFG = {
     .trim()
     .replace(/\/+$/, ''),
   port: Number(process.env.PORT || 10000), // Render forwards to PORT, default 10000
-  allowed: (process.env.ALLOWED_USER_IDS || '')
+  allowed: (process.env.ALLOWED_USER_IDS || readAllowFile())
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
